@@ -1,0 +1,29 @@
+<h2>Lista de vecinos</h2>
+<ul>
+  <li *ngFor="let vecino of listaVecino">
+    {{vecino.id}} - {{vecino.nombre}} - {{vecino.piso | pMayusculas}} - {{vecino.deuda}}
+  </li>
+</ul>
+
+<h2>Agregar Vecinos</h2>
+<div>
+  <input [(ngModel)]="nuevoVecino.nombre" placeholder="Nombre">
+  <input [(ngModel)]="nuevoVecino.piso" placeholder="Piso">
+  <input type="number" [(ngModel)]="nuevoVecino.deuda" placeholder="Deuda">
+  <button (click)="agregarVecino()">Agregar Vecino</button>
+</div>
+
+<h2>Listar Vecinos</h2>
+<ul>
+  <li *ngFor="let vecino of listaVecino">
+    {{vecino.id}} - {{vecino.nombre}} - {{vecino.piso | pMayusculas}} - {{vecino.deuda}}
+    <button (click)="eliminarVecino(vecino.id)">Eliminar Vecino</button>
+    <button (click)="iniciarEdicion(vecino)">Editar Vecino</button>
+  </li>
+</ul>
+
+<h2>Actualizar Vecino</h2>
+<div *ngIf="vecinoEditando">
+  <input [(ngModel)]="vecinoEditando.deuda" placeholder="Deuda">
+  <button (click)="actualizarVecino()">Actualizar Vecino</button>
+</div>
